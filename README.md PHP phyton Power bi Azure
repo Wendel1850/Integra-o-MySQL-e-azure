@@ -1,0 +1,125 @@
+# Integra-o-MySQL-e-azure
+import mysql.connector
+
+# Configurações do MySQL
+username = 'seu_usuario'
+password = 'sua_senha'
+host = 'seu_host'
+database = 'seu_banco_de_dados'
+
+# Conectar ao MySQL
+cnx = mysql.connector.connect(
+    user=username,
+    password=password,
+    host=host,
+    database=database
+)
+
+# Criar um cursor
+cursor = cnx.cursor()
+
+# Executar uma query
+query = "SELECT * FROM sua_tabela"
+cursor.execute(query)
+
+# Fechar a conexão
+cnx.close()
+import os
+from azure.storage.blob import BlobServiceClient
+
+# Configurações do Azure
+AZURE_STORAGE_ACCOUNT = 'sua_conta_de_armazenamento'
+AZURE_STORAGE_ACCESS_KEY = 'sua_chave_de_acesso'
+
+# Conectar ao Azure
+blob_service_client = BlobServiceClient.from_connection_string(
+    f"DefaultEndpointsProtocol=https;AccountName={AZURE_STORAGE_ACCOUNT};AccountKey={AZURE_STORAGE_ACCESS_KEY};BlobEndpoint=https://{AZURE_STORAGE_ACCOUNT}.blob.core.windows.net/"
+)
+
+# Criar um contêiner
+container_client = blob_service_client.get_container_client('seu_contêiner')
+
+# Upload de um arquivo
+with open('seu_arquivo.txt', 'rb') as data:
+    container_client.upload_blob('seu_arquivo.txt', data)
+    import pandas as pd
+import powerbi
+
+# Conectar ao Power BI
+powerbi_client = powerbi.PowerBIClient()
+
+# Criar um relatório
+report = powerbi_client.create_report('seu_relatorio')
+
+# Adicionar uma tabela ao relatório
+table = report.add_table('sua_tabela', ['coluna1', 'coluna2'])
+
+# Adicionar dados à tabela
+data = pd.DataFrame({'coluna1': [1, 2, 3], 'coluna2': [4, 5, 6]})
+table.add_data(data)
+
+# Publicar o relatório
+report.publish()
+<?php
+// Configurações do Banco de Dados
+$host = "seu_servidor.mysql.database.azure.com";
+$username = "seu_usuario";
+$password = "sua_senha";
+$db_name = "seu_banco_de_dados";
+
+// Conectar ao Banco de Dados
+$conn = mysqli_init();
+mysqli_real_connect($conn, $host, $username, $password, $db_name, 3306);
+
+// Verificar a conexão
+if (mysqli_connect_errno($conn)) {
+    die("Falha ao conectar ao MySQL: " . mysqli_connect_error());
+}
+
+// Executar uma consulta
+$query = "SELECT * FROM sua_tabela";
+$result = mysqli_query($conn, $query);
+
+// Fechar a conexão
+mysqli_close($conn);
+?>
+<?php
+// Configurações do MySQL
+$host = "seu_servidor.mysql.database.azure.com";
+$username = "seu_usuario";
+$password = "sua_senha";
+$db_name = "seu_banco_de_dados";
+
+// Conectar ao MySQL
+$conn = mysqli_init();
+mysqli_real_connect($conn, $host, $username, $password, $db_name, 3306);
+
+// Verificar a conexão
+if (mysqli_connect_errno($conn)) {
+    die("Falha ao conectar ao MySQL: " . mysqli_connect_error());
+}
+
+// Executar uma consulta
+$query = "SELECT * FROM sua_tabela";
+$result = mysqli_query($conn, $query);
+
+// Fechar a conexão
+mysqli_close($conn);
+?>
+// Conectar ao Azure
+let
+    Fonte = AzureSQLDatabase("seu_servidor.database.windows.net", "seu_banco_de_dados", "seu_usuario", "sua_senha"),
+    Dados = Fonte{[tableName="sua_tabela"]}[Data]
+in
+    Dados
+ // Criar um relatório
+let
+    Relatorio = Report.Create(),
+    Pagina = Relatorio.AddPage(),
+    Grafico = Pagina.AddVisual("Grafico de barras");
+
+// Configurar o gráfico
+Grafico.VisualType = "BarChart";
+Grafico.Data = Dados;
+Grafico.XAxis = "Região";
+Grafico.YAxis = "Vendas";

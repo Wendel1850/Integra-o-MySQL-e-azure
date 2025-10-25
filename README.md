@@ -1,1 +1,0 @@
-# Integra-o-MySQL-e-azure
